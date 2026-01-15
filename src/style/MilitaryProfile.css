@@ -1,0 +1,449 @@
+/* MilitaryProfile.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.military-profile {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a3a5f 0%, #2c5282 100%);
+}
+
+/* Sarlavha uslublari */
+.profile-header {
+  background: linear-gradient(to right, #1a365d, #2d3748);
+  color: white;
+  padding: 25px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.profile-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.header-badge {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.badge {
+  background-color: #f59e0b;
+  color: #1a365d;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.header-badge p {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+/* Asosiy kontent */
+.main-content {
+  padding: 30px 0;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+/* Kartochka uslublari */
+.profile-card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+  background: linear-gradient(to right, #4a7fa3, #2c5282);
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.profile-photo {
+  width: 70px;
+  height: 70px;
+}
+
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: #1a365d;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  border: 3px solid white;
+}
+
+.military-badge {
+  background-color: #f59e0b;
+  color: #1a365d;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-weight: 600;
+  color: #4a5568;
+  flex: 1;
+}
+
+.value {
+  color: #2d3748;
+  flex: 2;
+  text-align: right;
+}
+
+.medical-status {
+  color: #38a169;
+  font-weight: 600;
+}
+
+.fitness-bar {
+  width: 100px;
+  height: 8px;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.fitness-level {
+  height: 100%;
+  background-color: #38a169;
+  border-radius: 4px;
+}
+
+/* Yangilash bo'limi */
+.update-section {
+  background-color: #f7fafc;
+  padding: 20px;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 20px;
+}
+
+.update-section h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #2d3748;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 15px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.update-btn {
+  background: linear-gradient(to right, #2c5282, #4a7fa3);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.update-btn:hover {
+  background: linear-gradient(to right, #1a365d, #2c5282);
+  box-shadow: 0 4px 10px rgba(26, 54, 93, 0.2);
+}
+
+/* Ko'nikmalar va mukofotlar */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.skill-tag {
+  background-color: #ebf8ff;
+  color: #2c5282;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  border: 1px solid #bee3f8;
+}
+
+.section {
+  margin-bottom: 25px;
+}
+
+.section h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #2d3748;
+  border-bottom: 2px solid #edf2f7;
+  padding-bottom: 8px;
+}
+
+.awards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.award-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.award-icon {
+  font-size: 20px;
+}
+
+/* Oilaviy ma'lumotlar */
+.family-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.family-member {
+  background-color: #f7fafc;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #4a7fa3;
+}
+
+.member-relation {
+  font-size: 14px;
+  color: #4a5568;
+  margin-bottom: 5px;
+}
+
+.member-name {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 5px;
+  color: #2d3748;
+}
+
+.member-occupation {
+  font-size: 14px;
+  color: #718096;
+}
+
+/* Jarayon bosqichlari */
+.process-timeline {
+  margin-top: 10px;
+}
+
+.process-stage {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.process-stage:last-child {
+  border-bottom: none;
+}
+
+.process-stage.yakunlangan .stage-icon {
+  background-color: #38a169;
+  color: white;
+}
+
+.process-stage.jarayonda .stage-icon {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.process-stage.kutilmoqda .stage-icon {
+  background-color: #cbd5e0;
+  color: #718096;
+}
+
+.stage-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  font-weight: bold;
+}
+
+.stage-info {
+  flex: 1;
+}
+
+.stage-name {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 3px;
+}
+
+.stage-status {
+  font-size: 14px;
+  color: #718096;
+  margin-bottom: 3px;
+}
+
+.stage-date {
+  font-size: 13px;
+  color: #a0aec0;
+}
+
+.process-summary {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.summary-count {
+  font-size: 28px;
+  font-weight: bold;
+  color: #2c5282;
+}
+
+.summary-label {
+  font-size: 14px;
+  color: #718096;
+  margin-top: 5px;
+}
+
+/* Footer */
+.profile-footer {
+  background-color: #1a365d;
+  color: #cbd5e0;
+  padding: 25px 0;
+  text-align: center;
+  border-radius: 10px;
+  margin-top: 30px;
+}
+
+.profile-footer p {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.profile-footer p:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive dizayn */
+@media (max-width: 768px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .header-badge {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .info-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .value {
+    text-align: left;
+  }
+  
+  .family-members {
+    grid-template-columns: 1fr;
+  }
+  
+  .process-summary {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

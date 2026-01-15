@@ -1,0 +1,1454 @@
+/* App.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f5f7fa;
+  color: #333;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+  background-color: #1a1a2e;
+  color: #e6e6e6;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.military-profile {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a3a5f 0%, #2c5282 100%);
+  transition: all 0.3s ease;
+}
+
+.military-profile.dark-mode {
+  background: linear-gradient(135deg, #0f1923 0%, #1a1a2e 100%);
+  color: #e6e6e6;
+}
+
+/* Yuqori navbar */
+.top-navbar {
+  background: rgba(26, 54, 93, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 12px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.dark-mode .top-navbar {
+  background: rgba(15, 25, 35, 0.95);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  font-size: 28px;
+}
+
+.logo-text {
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+}
+
+.nav-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-rank {
+  font-size: 14px;
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.nav-service-number {
+  font-size: 12px;
+  color: #cbd5e0;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.theme-toggle {
+  background: rgba(245, 158, 11, 0.2);
+}
+
+.notification-btn {
+  position: relative;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #e53e3e;
+  color: white;
+  font-size: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-container {
+  position: relative;
+}
+
+.notification-panel {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 350px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  z-index: 1001;
+}
+
+.dark-mode .notification-panel {
+  background: #2d3748;
+  color: #e6e6e6;
+}
+
+.notification-header {
+  padding: 15px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dark-mode .notification-header {
+  border-bottom: 1px solid #4a5568;
+}
+
+.notification-header h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.mark-all-btn {
+  background: none;
+  border: none;
+  color: #4299e1;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.mark-all-btn:hover {
+  background: #edf2f7;
+}
+
+.dark-mode .mark-all-btn:hover {
+  background: #4a5568;
+}
+
+.notification-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e2e8f0;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.dark-mode .notification-item {
+  border-bottom: 1px solid #4a5568;
+}
+
+.notification-item:hover {
+  background: #f7fafc;
+}
+
+.dark-mode .notification-item:hover {
+  background: #4a5568;
+}
+
+.notification-item.unread {
+  background: #ebf8ff;
+}
+
+.dark-mode .notification-item.unread {
+  background: rgba(66, 153, 225, 0.1);
+}
+
+.notification-icon {
+  font-size: 20px;
+  margin-top: 2px;
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.notification-message {
+  font-size: 13px;
+  color: #718096;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.dark-mode .notification-message {
+  color: #a0aec0;
+}
+
+.notification-time {
+  font-size: 11px;
+  color: #a0aec0;
+}
+
+.unread-dot {
+  width: 8px;
+  height: 8px;
+  background: #4299e1;
+  border-radius: 50%;
+  margin-top: 8px;
+}
+
+.notification-footer {
+  padding: 10px 15px;
+  text-align: center;
+  border-top: 1px solid #e2e8f0;
+}
+
+.dark-mode .notification-footer {
+  border-top: 1px solid #4a5568;
+}
+
+.view-all-btn {
+  background: #4299e1;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  width: 100%;
+}
+
+.view-all-btn:hover {
+  background: #3182ce;
+}
+
+.logout-btn {
+  background: rgba(229, 62, 62, 0.2);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-name {
+  color: white;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.logout-text-btn {
+  background: rgba(229, 62, 62, 0.3);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.logout-text-btn:hover {
+  background: rgba(229, 62, 62, 0.5);
+}
+
+/* Sarlavha uslublari */
+.profile-header {
+  background: linear-gradient(to right, #1a365d, #2d3748);
+  color: white;
+  padding: 30px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .profile-header {
+  background: linear-gradient(to right, #0f1923, #1a1a2e);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Profil rasmi va JSHR - CHAP TOMON */
+.profile-image-section {
+  flex-shrink: 0;
+}
+
+.profile-image-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.profile-image-wrapper {
+  position: relative;
+  width: 180px;
+  height: 180px;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 4px solid white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.profile-image-frame {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border: 2px solid #f59e0b;
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.change-photo-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(26, 54, 93, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: white;
+  transition: all 0.3s;
+  z-index: 10;
+}
+
+.change-photo-btn:hover {
+  background: #1a365d;
+  transform: scale(1.1);
+}
+
+.jshr-container {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-align: center;
+  min-width: 200px;
+}
+
+.jshr-label {
+  font-size: 14px;
+  color: #cbd5e0;
+  margin-bottom: 4px;
+}
+
+.jshr-value {
+  font-family: monospace;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: white;
+  font-weight: bold;
+}
+
+/* Sarlavha matni - O'NG TOMON */
+.header-text-section {
+  flex: 1;
+}
+
+.profile-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.header-badge {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.badge {
+  background-color: #f59e0b;
+  color: #1a365d;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.header-badge p {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+/* Profil statusi */
+.profile-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status-indicator.active {
+  background: #38a169;
+  box-shadow: 0 0 10px #38a169;
+}
+
+.status-text {
+  font-size: 16px;
+  color: white;
+  font-weight: 500;
+}
+
+/* Qolgan uslublar */
+.main-content {
+  padding: 30px 0;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.profile-card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dark-mode .profile-card {
+  background-color: #2d3748;
+  color: #e6e6e6;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+  background: linear-gradient(to right, #4a7fa3, #2c5282);
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dark-mode .card-header {
+  background: linear-gradient(to right, #2d3748, #4a5568);
+}
+
+.card-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.military-badge {
+  background-color: #f59e0b;
+  color: #1a365d;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf2f7;
+  align-items: center;
+}
+
+.dark-mode .info-row {
+  border-bottom: 1px solid #4a5568;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-weight: 600;
+  color: #4a5568;
+  flex: 1;
+}
+
+.dark-mode .label {
+  color: #cbd5e0;
+}
+
+.value-container {
+  flex: 2;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.value {
+  color: #2d3748;
+  text-align: right;
+}
+
+.dark-mode .value {
+  color: #e6e6e6;
+}
+
+.medical-status {
+  color: #38a169;
+  font-weight: 600;
+}
+
+.fitness-bar {
+  width: 100px;
+  height: 8px;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.dark-mode .fitness-bar {
+  background-color: #4a5568;
+}
+
+.fitness-level {
+  height: 100%;
+  background-color: #38a169;
+  border-radius: 4px;
+}
+
+/* Tahrirlash funksiyalari */
+.edit-icon {
+  background: none;
+  border: none;
+  color: #4299e1;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.edit-icon:hover {
+  background: #edf2f7;
+  transform: scale(1.1);
+}
+
+.dark-mode .edit-icon:hover {
+  background: #4a5568;
+}
+
+.edit-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.edit-input {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  max-width: 200px;
+}
+
+.dark-mode .edit-input {
+  background: #4a5568;
+  border-color: #718096;
+  color: #e6e6e6;
+}
+
+.edit-input.textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.edit-input:focus {
+  outline: none;
+  border-color: #4299e1;
+}
+
+.edit-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.save-btn, .cancel-btn {
+  background: none;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.save-btn {
+  background: #38a169;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #2f855a;
+}
+
+.cancel-btn {
+  background: #e53e3e;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: #c53030;
+}
+
+.double-edit {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.double-inputs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.separator {
+  color: #718096;
+  font-weight: bold;
+}
+
+/* Yangilash bo'limi */
+.update-section {
+  background-color: #f7fafc;
+  padding: 20px;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 20px;
+}
+
+.dark-mode .update-section {
+  background-color: #4a5568;
+  border-top: 1px solid #718096;
+}
+
+.update-section h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #2d3748;
+  text-align: center;
+}
+
+.dark-mode .update-section h3 {
+  color: #e6e6e6;
+}
+
+.additional-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.additional-btn {
+  background: #4299e1;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s;
+}
+
+.additional-btn:hover {
+  background: #3182ce;
+  transform: translateY(-2px);
+}
+
+.logout-full-btn {
+  background: #e53e3e;
+}
+
+.logout-full-btn:hover {
+  background: #c53030;
+}
+
+/* Ko'nikmalar va mukofotlar */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.skill-tag {
+  background-color: #ebf8ff;
+  color: #2c5282;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  border: 1px solid #bee3f8;
+}
+
+.dark-mode .skill-tag {
+  background-color: #2c5282;
+  color: #ebf8ff;
+  border: 1px solid #4a7fa3;
+}
+
+.section {
+  margin-bottom: 25px;
+}
+
+.section h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #2d3748;
+  border-bottom: 2px solid #edf2f7;
+  padding-bottom: 8px;
+}
+
+.dark-mode .section h3 {
+  color: #e6e6e6;
+  border-bottom: 2px solid #4a5568;
+}
+
+.awards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.award-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.award-icon {
+  font-size: 20px;
+}
+
+/* Oilaviy ma'lumotlar */
+.family-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.family-member {
+  background-color: #f7fafc;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #4a7fa3;
+}
+
+.dark-mode .family-member {
+  background-color: #4a5568;
+  border-left: 4px solid #2c5282;
+}
+
+.member-relation {
+  font-size: 14px;
+  color: #4a5568;
+  margin-bottom: 5px;
+}
+
+.dark-mode .member-relation {
+  color: #cbd5e0;
+}
+
+.member-name {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 5px;
+  color: #2d3748;
+}
+
+.dark-mode .member-name {
+  color: #e6e6e6;
+}
+
+.member-occupation {
+  font-size: 14px;
+  color: #718096;
+}
+
+/* Jarayon bosqichlari */
+.process-timeline {
+  margin-top: 10px;
+}
+
+.process-stage {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.dark-mode .process-stage {
+  border-bottom: 1px solid #4a5568;
+}
+
+.process-stage:last-child {
+  border-bottom: none;
+}
+
+.process-stage.yakunlangan .stage-icon {
+  background-color: #38a169;
+  color: white;
+}
+
+.process-stage.jarayonda .stage-icon {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.process-stage.kutilmoqda .stage-icon {
+  background-color: #cbd5e0;
+  color: #718096;
+}
+
+.stage-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  font-weight: bold;
+}
+
+.stage-info {
+  flex: 1;
+}
+
+.stage-name {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 3px;
+}
+
+.dark-mode .stage-name {
+  color: #e6e6e6;
+}
+
+.stage-status {
+  font-size: 14px;
+  color: #718096;
+  margin-bottom: 3px;
+}
+
+.stage-date {
+  font-size: 13px;
+  color: #a0aec0;
+}
+
+.process-summary {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.dark-mode .process-summary {
+  border-top: 1px solid #4a5568;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.summary-count {
+  font-size: 28px;
+  font-weight: bold;
+  color: #2c5282;
+}
+
+.dark-mode .summary-count {
+  color: #4a7fa3;
+}
+
+.summary-label {
+  font-size: 14px;
+  color: #718096;
+  margin-top: 5px;
+}
+
+/* Footer */
+.profile-footer {
+  background-color: #1a365d;
+  color: #cbd5e0;
+  padding: 25px 0;
+  text-align: center;
+  border-radius: 10px;
+  margin-top: 30px;
+}
+
+.dark-mode .profile-footer {
+  background-color: #0f1923;
+}
+
+.profile-footer p {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.profile-footer p:last-child {
+  margin-bottom: 15px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.footer-links a {
+  color: #cbd5e0;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* Logout modal */
+.logout-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.logout-modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+.dark-mode .logout-modal-content {
+  background: #2d3748;
+  color: #e6e6e6;
+}
+
+.logout-modal-content h2 {
+  color: #e53e3e;
+  margin-bottom: 15px;
+}
+
+.logout-modal-content p {
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.logout-modal-content button {
+  background: #4299e1;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.logout-modal-content button:hover {
+  background: #3182ce;
+}
+
+/* Responsive dizayn */
+@media (max-width: 768px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .header-content {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .header-badge {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .nav-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .nav-left, .nav-right {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .nav-right {
+    flex-wrap: wrap;
+  }
+  
+  .info-row {
+    flex-direction: column;
+    gap: 5px;
+    align-items: flex-start;
+  }
+  
+  .value-container {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .value {
+    text-align: left;
+  }
+  
+  .family-members {
+    grid-template-columns: 1fr;
+  }
+  
+  .process-summary {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .notification-panel {
+    width: 300px;
+    right: -100px;
+  }
+  
+  .profile-image-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .edit-field {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .edit-input {
+    max-width: 100%;
+  }
+  
+  .edit-buttons {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .notification-panel {
+    width: 280px;
+    right: -140px;
+  }
+  
+  .logo-text {
+    font-size: 16px;
+  }
+  
+  .user-name {
+    font-size: 14px;
+  }
+  
+  .logout-text-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  
+  .profile-header h1 {
+    font-size: 22px;
+  }
+}
+/* App.css ga quyidagilarni qo'shing */
+
+.contact-input, .contact-textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  color: #333;
+}
+
+.dark-mode .contact-input, 
+.dark-mode .contact-textarea {
+  background: #4a5568;
+  border-color: #718096;
+  color: #e6e6e6;
+}
+
+.contact-input:focus, 
+.contact-textarea:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.contact-textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.form-submit-section {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #edf2f7;
+  text-align: center;
+}
+
+.dark-mode .form-submit-section {
+  border-top: 1px solid #4a5568;
+}
+
+.submit-btn {
+  background: linear-gradient(to right, #38a169, #2f855a);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(to right, #2f855a, #276749);
+  box-shadow: 0 4px 10px rgba(56, 161, 105, 0.2);
+}
+
+/* App.css fayliga quyidagi yangi uslublarni qo'shing */
+
+/* To'liq ism konteyneri */
+.fullname-container {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-align: center;
+  min-width: 250px;
+  margin-top: 15px;
+}
+
+.fullname-label {
+  font-size: 14px;
+  color: #cbd5e0;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.fullname-value {
+  font-size: 16px;
+  color: white;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+/* Oilaviy a'zolar uchun yangi uslublar */
+.member-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.member-marital-status {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.member-marital-status.married {
+  background-color: rgba(56, 161, 105, 0.2);
+  color: #38a169;
+}
+
+.member-marital-status.single {
+  background-color: rgba(237, 137, 54, 0.2);
+  color: #ed8936;
+}
+
+.member-details {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.dark-mode .member-details {
+  border-top: 1px dashed #4a5568;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.detail-label {
+  color: #718096;
+  font-weight: 500;
+}
+
+.dark-mode .detail-label {
+  color: #a0aec0;
+}
+
+.detail-value {
+  color: #4a5568;
+  text-align: right;
+  max-width: 60%;
+}
+
+.dark-mode .detail-value {
+  color: #cbd5e0;
+}
+
+/* Saralash jarayoni yangi uslublari */
+.stage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.stage-details {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #f7fafc;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #4a5568;
+  border-left: 3px solid #4299e1;
+}
+
+.dark-mode .stage-details {
+  background: #4a5568;
+  color: #e6e6e6;
+  border-left: 3px solid #63b3ed;
+}
+
+/* Yuklash bo'limi */
+.upload-section {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid #edf2f7;
+  text-align: center;
+}
+
+.dark-mode .upload-section {
+  border-top: 2px solid #4a5568;
+}
+
+.upload-document-btn {
+  background: linear-gradient(to right, #4299e1, #3182ce);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.upload-document-btn:hover {
+  background: linear-gradient(to right, #3182ce, #2b6cb0);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(49, 130, 206, 0.3);
+}
+
+.upload-hint {
+  font-size: 12px;
+  color: #a0aec0;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.dark-mode .upload-hint {
+  color: #718096;
+}
+
+/* Responsive tuzatishlar */
+@media (max-width: 768px) {
+  .fullname-container {
+    min-width: 200px;
+  }
+  
+  .fullname-value {
+    font-size: 14px;
+  }
+  
+  .member-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .member-marital-status {
+    align-self: flex-start;
+  }
+  
+  .detail-item {
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .detail-value {
+    text-align: left;
+    max-width: 100%;
+  }
+  
+  .stage-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
